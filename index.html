@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <meta
+      name="description"
+      content="A forensic, source-grounded workspace for checking the credibility of news claims."
+    />
+    <title>VERITAS // DOSSIER — Claim Verification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Veritas Dossier home">
+          <span class="wordmark-mark" aria-hidden="true">V.</span>
+          <span>VERITAS <span class="wordmark-divider">//</span> DOSSIER</span>
+        </a>
+        <div class="topbar-actions">
+          <button class="feed-training-button" id="training-open" type="button">+ Feed Training Data</button>
+          <span class="dataset-count" id="dataset-count" aria-live="polite">DATASET: -- SAMPLES</span>
+          <div class="system-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>SYSTEM READY</span>
+          </div>
+          <span class="topbar-rule" aria-hidden="true"></span>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            title="Switch to dark mode"
+          >
+            <span class="theme-icon-stage" aria-hidden="true">
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 20 20">
+                <circle cx="10" cy="10" r="3.3"></circle>
+                <path d="M10 1.8v2M10 16.2v2M18.2 10h-2M3.8 10h-2m14-5.8-1.4 1.4M5.6 14.4l-1.4 1.4m11.6 0-1.4-1.4M5.6 5.6 4.2 4.2"></path>
+              </svg>
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 20 20">
+                <path d="M16.4 12.5A7 7 0 0 1 7.5 3.6a7.1 7.1 0 1 0 8.9 8.9Z"></path>
+              </svg>
+            </span>
+            <span class="theme-label">LIGHT</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="live-ticker" aria-label="Verification engine telemetry">
+        <div class="ticker-track">
+          <div class="ticker-set">
+            <span><i class="ticker-live-dot"></i> LOCAL ENGINE: TF-IDF + LOGISTIC REGRESSION</span>
+            <span>///</span>
+            <span>KEYLESS ANALYSIS · OPTIONAL DUCKDUCKGO SEARCH</span>
+            <span>///</span>
+            <span>SAMPLE ALERT: "GREAT WALL VISIBLE FROM THE MOON" <b class="ticker-amber">MISLEADING</b></span>
+            <span>///</span>
+            <span>CLAIM REVIEW: EVIDENCE OVER ECHO</span>
+            <span>///</span>
+          </div>
+          <div class="ticker-set" aria-hidden="true">
+            <span><i class="ticker-live-dot"></i> LOCAL ENGINE: TF-IDF + LOGISTIC REGRESSION</span>
+            <span>///</span>
+            <span>KEYLESS ANALYSIS · OPTIONAL DUCKDUCKGO SEARCH</span>
+            <span>///</span>
+            <span>SAMPLE ALERT: "GREAT WALL VISIBLE FROM THE MOON" <b class="ticker-amber">MISLEADING</b></span>
+            <span>///</span>
+            <span>CLAIM REVIEW: EVIDENCE OVER ECHO</span>
+            <span>///</span>
+          </div>
+        </div>
+      </section>
+
+      <main class="dashboard-grid">
+        <div class="main-column">
+          <section class="intro" aria-labelledby="page-title">
+            <div class="eyebrow"><span>FIELD NOTES</span><span class="eyebrow-line"></span><span>NO. 001 — OPEN SOURCE INTELLIGENCE</span></div>
+            <h1 id="page-title">Truth leaves a <em>trail.</em></h1>
+            <p class="intro-copy">
+              A claim is only the beginning. Trace the source, test the context, and follow the evidence.
+            </p>
+          </section>
+
+          <section class="console-card spotlight-card" aria-labelledby="console-title">
+            <span class="corner-mark corner-top-left" aria-hidden="true"></span>
+            <span class="corner-mark corner-top-right" aria-hidden="true"></span>
+            <span class="corner-mark corner-bottom-left" aria-hidden="true"></span>
+            <span class="corner-mark corner-bottom-right" aria-hidden="true"></span>
+            <div class="section-heading">
+              <div>
+                <p class="section-index">01 / INPUT</p>
+                <h2 id="console-title">The claim, unedited.</h2>
+              </div>
+              <span class="input-hint">PASTE TEXT FOR ANALYSIS</span>
+            </div>
+            <form id="verify-form">
+              <label class="sr-only" for="claim-input">News claim or article text</label>
+              <div class="textarea-shell">
+                <textarea
+                  id="claim-input"
+                  name="claim"
+                  maxlength="12000"
+                  placeholder="Paste a headline, quote, or article excerpt here…"
+                  required
+                ></textarea>
+                <span class="scan-line" aria-hidden="true"></span>
+              </div>
+              <div class="input-meta">
+                <span class="counter" id="char-counter">0 <span>/ 12,000</span></span>
+                <span class="input-meta-note">A little context helps. Up to 12,000 characters.</span>
+              </div>
+              <div class="sample-row">
+                <span class="sample-label">QUICK CASES</span>
+                <button class="sample-pill" type="button" data-claim="NASA's Perseverance rover landed on Mars on February 18, 2021.">
+                  <span class="sample-dot sample-dot-real"></span> Documented
+                </button>
+                <button class="sample-pill" type="button" data-claim="The Great Wall of China is visible to the naked eye from the Moon.">
+                  <span class="sample-dot sample-dot-misleading"></span> Misleading
+                </button>
+                <button class="sample-pill" type="button" data-claim="The United Nations officially declared 2025 the International Year of Dragons.">
+                  <span class="sample-dot sample-dot-fabricated"></span> Fabricated
+                </button>
+              </div>
+              <div class="form-footer">
+                <p class="privacy-note"><span class="lock-icon" aria-hidden="true">◇</span> Local model first · optional web source leads.</p>
+                <button class="verify-button" id="verify-button" type="submit">
+                  <span class="button-label">Verify Claim</span>
+                  <span class="button-spinner" aria-hidden="true"></span>
+                  <svg class="button-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"></path></svg>
+                </button>
+              </div>
+              <div class="telemetry" id="telemetry" role="status" aria-live="polite" hidden>
+                <span class="telemetry-indicator" aria-hidden="true"></span>
+                <span id="telemetry-text"></span>
+                <span class="telemetry-cursor" aria-hidden="true"></span>
+              </div>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+            </form>
+          </section>
+
+          <section class="results is-revealing" id="results" aria-labelledby="results-title">
+            <div class="results-heading">
+              <div>
+                <p class="section-index">02 / FINDINGS</p>
+                <h2 id="results-title">The record, examined.</h2>
+              </div>
+              <div class="results-status">
+                <span class="sample-preview-tag" id="dossier-provenance">SAMPLE DOSSIER PREVIEW</span>
+                <span class="analysis-stamp" id="analysis-stamp">ILLUSTRATIVE · NOT A LIVE CHECK</span>
+              </div>
+            </div>
+
+            <div class="bento-grid">
+              <article class="result-card score-card spotlight-card">
+                <div class="card-topline"><span class="card-kicker">CREDIBILITY INDEX</span><span class="card-coordinate">A—01</span></div>
+                <div class="gauge-wrap">
+                  <svg class="gauge" viewBox="0 0 180 180" role="img" aria-label="Credibility score gauge">
+                    <circle class="gauge-track" cx="90" cy="90" r="73"></circle>
+                    <circle class="gauge-progress" id="gauge-progress" cx="90" cy="90" r="73"></circle>
+                  </svg>
+                  <div class="gauge-value"><span id="score-value">96</span><span class="score-percent">%</span></div>
+                </div>
+                <div class="score-caption"><span>LOW CONFIDENCE</span><span>HIGH CONFIDENCE</span></div>
+                <p class="score-footnote">Assessment reflects corroboration, source quality, and available evidence.</p>
+              </article>
+
+              <article class="result-card verdict-card spotlight-card">
+                <div class="card-topline"><span class="card-kicker">EDITORIAL VERDICT</span><span class="card-coordinate">B—02</span></div>
+                <div class="verdict-content">
+                  <span class="verdict-stamp authentic is-stamped" id="verdict-stamp">VERIFIED AUTHENTIC</span>
+                  <h3 id="verdict-title">The record holds up.</h3>
+                  <p class="summary-text" id="summary-text">NASA's mission archive records Perseverance's successful landing on Mars on February 18, 2021.</p>
+                </div>
+                <div class="verdict-bottom"><span class="verdict-marker" aria-hidden="true"></span><span>VERITAS ANALYSIS</span><span id="verdict-time">SAMPLE</span></div>
+              </article>
+
+              <article class="result-card analysis-card spotlight-card">
+                <div class="card-topline"><span class="card-kicker">FORENSIC ANALYSIS</span><span class="card-coordinate">C—03</span></div>
+                <ol class="reason-list" id="reason-list">
+                  <li><span class="reason-number">01</span><span>NASA mission records confirm the rover's landing date and location.</span></li>
+                  <li><span class="reason-number">02</span><span>Independent coverage from JPL corroborates the mission timeline.</span></li>
+                  <li><span class="reason-number">03</span><span>The claim is specific, accurately worded, and consistent with primary sources.</span></li>
+                </ol>
+              </article>
+
+              <article class="result-card sources-card spotlight-card">
+                <div class="card-topline"><span class="card-kicker">CORROBORATING SOURCES</span><span class="card-coordinate">D—04</span></div>
+                <div class="sources-list" id="sources-list">
+                  <a class="source-link" href="https://science.nasa.gov/mission/mars-2020-perseverance/" target="_blank" rel="noopener noreferrer">
+                    <span><span class="source-title">NASA · Mars 2020 Perseverance</span><span class="source-url">science.nasa.gov/mission/mars-2020-perseverance/</span></span>
+                    <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M8 3h5v5M13 3 7 9"></path></svg>
+                  </a>
+                  <a class="source-link" href="https://www.jpl.nasa.gov/news/nasas-perseverance-rover-successfully-lands-on-mars/" target="_blank" rel="noopener noreferrer">
+                    <span><span class="source-title">NASA JPL · Landing Confirmation</span><span class="source-url">jpl.nasa.gov/news/perseverance-lands-on-mars/</span></span>
+                    <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M8 3h5v5M13 3 7 9"></path></svg>
+                  </a>
+                </div>
+                <p class="sources-empty" id="sources-empty" hidden>No source links were returned with this analysis.</p>
+                <div class="sources-footnote">Sample citations · Open sources in context.</div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <aside class="sidebar" aria-label="Live claim intelligence and session tools">
+          <section class="sidebar-card radar-card spotlight-card" aria-labelledby="radar-title">
+            <div class="sidebar-card-heading">
+              <div><p class="section-index">03 / WATCHLIST</p><h2 id="radar-title">Viral claims radar</h2></div>
+              <span class="radar-live"><span></span> LIVE QUEUE</span>
+            </div>
+            <p class="sidebar-intro">Illustrative cases — select one to check it against live sources.</p>
+            <div class="radar-list">
+              <button class="radar-item" type="button" data-claim="NASA's Perseverance rover landed on Mars on February 18, 2021.">
+                <span class="radar-item-copy"><span class="radar-category">SPACE / SCIENCE</span><span class="radar-claim">Perseverance landed on Mars in February 2021.</span></span>
+                <span class="status-pill status-verified">VERIFIED</span>
+              </button>
+              <button class="radar-item" type="button" data-claim="The Great Wall of China is visible to the naked eye from the Moon.">
+                <span class="radar-item-copy"><span class="radar-category">SPACE / MYTH</span><span class="radar-claim">The Great Wall is visible from the Moon.</span></span>
+                <span class="status-pill status-misleading">MISLEADING</span>
+              </button>
+              <button class="radar-item" type="button" data-claim="Vaccines contain microchips that track the people who receive them.">
+                <span class="radar-item-copy"><span class="radar-category">HEALTH / VIRAL</span><span class="radar-claim">Vaccines contain tracking microchips.</span></span>
+                <span class="status-pill status-fabricated">FABRICATED</span>
+              </button>
+              <button class="radar-item" type="button" data-claim="Humans use only 10 percent of their brains.">
+                <span class="radar-item-copy"><span class="radar-category">HEALTH / MYTH</span><span class="radar-claim">Humans use only 10% of their brains.</span></span>
+                <span class="status-pill status-misleading">MISLEADING</span>
+              </button>
+            </div>
+            <div class="card-footnote"><span class="radar-sweep-mark" aria-hidden="true"></span> WATCHLIST CASES · LIVE CHECK ON SELECTION</div>
+          </section>
+
+          <section class="sidebar-card audit-card spotlight-card" aria-labelledby="audit-title">
+            <div class="sidebar-card-heading">
+              <div><p class="section-index">04 / SESSION LOG</p><h2 id="audit-title">Audit history</h2></div>
+              <span class="history-count" id="history-count">00</span>
+            </div>
+            <p class="sidebar-intro">Your recent checks, saved in this browser.</p>
+            <div class="history-list" id="history-list"></div>
+            <p class="history-note" id="history-note" role="status" hidden></p>
+          </section>
+
+          <section class="sidebar-card engine-card spotlight-card" aria-labelledby="engine-title">
+            <div class="sidebar-card-heading">
+              <div><p class="section-index">05 / ENGINE</p><h2 id="engine-title">Signal architecture</h2></div>
+              <span class="engine-mark" aria-hidden="true">V/AI</span>
+            </div>
+            <p class="sidebar-intro">Local text classification with optional web search for source leads.</p>
+            <div class="signal-list">
+              <div class="signal-row"><div class="signal-label"><span>Source corroboration</span><span>PRIMARY</span></div><div class="signal-track"><span style="--signal-width: 88%"></span></div></div>
+              <div class="signal-row"><div class="signal-label"><span>Claim consistency</span><span>CROSS-CHECK</span></div><div class="signal-track"><span style="--signal-width: 68%"></span></div></div>
+              <div class="signal-row"><div class="signal-label"><span>Sensationalism index</span><span>CONTEXT</span></div><div class="signal-track"><span style="--signal-width: 46%"></span></div></div>
+            </div>
+            <p class="signal-disclaimer">Local TF-IDF classification is the baseline. Search may be unavailable offline and is never treated as proof.</p>
+            <button class="benchmark-button" id="benchmark-open" type="button">View evaluation benchmark <span aria-hidden="true">↗</span></button>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <span>VERITAS DOSSIER <span class="footer-divider">/</span> EVIDENCE OVER ECHO</span>
+        <span>LOCAL-FIRST ANALYSIS · VERIFY BEFORE YOU AMPLIFY</span>
+      </footer>
+    </div>
+    <dialog class="benchmark-dialog" id="benchmark-dialog" aria-labelledby="benchmark-title">
+      <div class="dialog-topline"><span class="section-index">EVALUATION / METHODOLOGY</span><button class="dialog-close" id="benchmark-close" type="button" aria-label="Close benchmark">×</button></div>
+      <h2 id="benchmark-title">Benchmark dossier</h2>
+      <p class="dialog-copy">The included <code>evaluate.py</code> runner trains the same TF-IDF and Logistic Regression pipeline on an 80/20 stratified split of <code>dataset.csv</code>.</p>
+      <div class="benchmark-metrics">
+        <div><span>ACCURACY</span><strong id="benchmark-accuracy">LOADING</strong><small>Overall correct predictions</small></div>
+        <div><span>PRECISION</span><strong id="benchmark-precision">LOADING</strong><small>Macro average across labels</small></div>
+        <div><span>RECALL</span><strong id="benchmark-recall">LOADING</strong><small>Macro average across labels</small></div>
+        <div><span>F1-SCORE</span><strong id="benchmark-f1">LOADING</strong><small>Macro average across labels</small></div>
+      </div>
+      <div class="confusion-matrix">
+        <span>CONFUSION MATRIX · ROWS ACTUAL / COLUMNS PREDICTED</span>
+        <pre id="benchmark-confusion">Calculating local holdout metrics…</pre>
+      </div>
+      <p class="benchmark-note" id="benchmark-note">Metrics use a reproducible 80/20 stratified split of the current dataset.</p>
+      <div class="dialog-actions"><span>RUN · <code>python evaluate.py</code></span><button id="benchmark-done" type="button">Close dossier</button></div>
+    </dialog>
+    <dialog class="benchmark-dialog training-dialog" id="training-dialog" aria-labelledby="training-title">
+      <form id="training-form">
+        <div class="dialog-topline"><span class="section-index">DATASET / MANUAL FEED</span><button class="dialog-close" id="training-close" type="button" aria-label="Close training form">×</button></div>
+        <h2 id="training-title">Feed the model.</h2>
+        <p class="dialog-copy">Add a labeled example to the local CSV. The classifier retrains immediately; use a label supported by reliable evidence.</p>
+        <label class="training-label" for="training-text">CLAIM TEXT</label>
+        <textarea id="training-text" name="text" minlength="12" maxlength="12000" required placeholder="Paste a claim or short article excerpt..." rows="4"></textarea>
+        <fieldset class="label-fieldset">
+          <legend>TRAINING LABEL</legend>
+          <label class="label-choice"><input type="radio" name="training-label" value="REAL" checked /><span>REAL</span></label>
+          <label class="label-choice"><input type="radio" name="training-label" value="MISLEADING" /><span>MISLEADING</span></label>
+          <label class="label-choice"><input type="radio" name="training-label" value="FABRICATED" /><span>FABRICATED</span></label>
+        </fieldset>
+        <p class="training-message" id="training-message" role="status" hidden></p>
+        <div class="dialog-actions">
+          <span>APPENDS TO <code>dataset.csv</code></span>
+          <button class="training-submit" id="training-submit" type="submit">Add &amp; Retrain Model</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

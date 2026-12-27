@@ -1,0 +1,61 @@
+text,label
+"NASA's Perseverance rover landed on Mars on February 18, 2021.",REAL
+"Liquid water freezes at 0 degrees Celsius at standard atmospheric pressure.",REAL
+"Earth completes one orbit around the Sun in about 365.24 days.",REAL
+"The Earth's atmosphere is mostly nitrogen, at roughly 78 percent.",REAL
+"Antibiotics can treat bacterial infections but do not kill viruses.",REAL
+"Smoking increases the risk of lung cancer and other diseases.",REAL
+"Vaccination trains the immune system to recognize specific pathogens.",REAL
+"Washing hands with soap and water helps reduce the spread of many germs.",REAL
+"HTTPS encryption protects data in transit between a browser and a website.",REAL
+"Two-factor authentication requires an additional proof beyond a password.",REAL
+"Software updates can contain security patches and bug fixes.",REAL
+"GPS receivers calculate location using signals from satellites.",REAL
+"The United States Congress consists of the Senate and the House of Representatives.",REAL
+"United States federal presidential elections are held every four years.",REAL
+"The US Constitution separates federal powers among three branches of government.",REAL
+"The United Nations has 193 member states.",REAL
+"Bananas grow on large herbaceous plants rather than trees.",REAL
+"An octopus has three hearts.",REAL
+"Honey can remain edible for long periods when stored sealed and dry.",REAL
+"Lightning can strike the same place more than once.",REAL
+"The Great Wall of China is visible to the naked eye from the Moon.",MISLEADING
+"People use only ten percent of their brains.",MISLEADING
+"Incognito mode makes browsing anonymous to websites and internet providers.",MISLEADING
+"A cold snap in one country proves that global warming has stopped.",MISLEADING
+"Natural products are always safer than synthetic medicines.",MISLEADING
+"One small study proves that coffee prevents every kind of heart disease.",MISLEADING
+"All processed food is unsafe to eat.",MISLEADING
+"Everyone must drink exactly eight glasses of water daily regardless of diet or weather.",MISLEADING
+"Microwave cooking removes all nutrients from food.",MISLEADING
+"Goldfish remember things for only three seconds.",MISLEADING
+"A full moon always causes more hospital admissions.",MISLEADING
+"Artificial intelligence systems become unbiased if they are trained on enough data.",MISLEADING
+"A viral video by itself proves that an election was fraudulent.",MISLEADING
+"A poll with a few hundred respondents always predicts national election results exactly.",MISLEADING
+"Organic food is never grown using pesticides.",MISLEADING
+"A negative result on one medical test rules out a disease in every case.",MISLEADING
+"A website with HTTPS is guaranteed to be trustworthy.",MISLEADING
+"A free VPN makes a person's online activity impossible to track.",MISLEADING
+"Cloud storage means that digital files can never be lost.",MISLEADING
+"One candidate leading in a single poll is certain to win an election.",MISLEADING
+"The World Health Organization confirmed that lemon water cures every type of cancer.",FABRICATED
+"Doctors have secretly implanted tracking microchips in every routine vaccine.",FABRICATED
+"NASA announced that Earth will stop rotating for 24 hours next June.",FABRICATED
+"The United Nations declared 2025 the International Year of Dragons.",FABRICATED
+"A viral post claims that bleach cures every infection; this is fabricated and unsafe.",FABRICATED
+"A new global law requires every phone to broadcast its user's passwords over 5G.",FABRICATED
+"The US Constitution lets a president permanently cancel all elections by executive order.",FABRICATED
+"The Federal Reserve announced that every citizen will receive a gold bar this Friday.",FABRICATED
+"NASA confirmed that the Moon is made of cheese.",FABRICATED
+"Scientists proved that Earth is flat and surrounded by a giant ice wall.",FABRICATED
+"A new smartphone battery can charge to 100 percent in one second using magnetism alone.",FABRICATED
+"Researchers created a perpetual motion machine that produces unlimited energy without input.",FABRICATED
+"The CDC declared that all vaccines contain live microchips.",FABRICATED
+"An official election tally found that aliens added 100 million votes.",FABRICATED
+"A viral text says banks will erase every account at midnight unless users forward a code.",FABRICATED
+"The United Nations confirmed that the Sun will go dark for seven days in 2026.",FABRICATED
+"A new federal law requires dogs to vote in next month's elections.",FABRICATED
+"Doctors announced that eating one spoonful of sugar makes humans live forever.",FABRICATED
+"A viral message claims that a local vaccine clinic installs secret antennas in people's arms.",FABRICATED
+"Scientists discovered a hidden planet that will collide with Earth next week, according to an anonymous post.",FABRICATED
